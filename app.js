@@ -12,10 +12,6 @@ import contentRoutes from './routes/content.js'
 import enquiryRoutes from './routes/enquiries.js'
 import mediaRoutes from './routes/media.js'
 
-
-
-
-
 export function createApp() {
   const app = express()
   app.disable('x-powered-by')

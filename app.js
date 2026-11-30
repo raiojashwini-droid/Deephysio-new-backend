@@ -18,7 +18,20 @@ export function createApp() {
   if (config.TRUST_PROXY) app.set('trust proxy', 1) // Nginx ke peeche asli IP (rate-limit ke liye)
 
   app.use(securityHeaders)
-  app.use(cors({ origin: config.origins, credentials: true, methods: ['GET', 'POST', 'PUT', 'DELETE'], allowedHeaders: ['Content-Type', 'X-Requested-With'] }))
+  app.use(
+    cors({
+      origin: (origin, cb) => {
+        if (!origin || config.origins.includes(origin) || (!config.isProd && /^http:\/\/localhost:\d+$/.test(origin))) {
+          cb(null, true)
+        } else {
+          cb(new Error('Not allowed by CORS'))
+        }
+      },
+      credentials: true,
+      methods: ['GET', 'POST', 'PUT', 'DELETE'],
+      allowedHeaders: ['Content-Type', 'X-Requested-With'],
+    }),
+  )
   app.use(express.json({ limit: '300kb' }))
   app.use(cookieParser())
 

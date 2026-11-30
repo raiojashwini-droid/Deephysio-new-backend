@@ -36,6 +36,7 @@ export function csrfGuard(req, _res, next) {
   if (origin) {
     const isAllowed =
       config.origins.includes(origin) ||
+      (!config.isProd && /^http:\/\/localhost:\d+$/.test(origin)) ||
       (() => {
         try {
           return new URL(origin).hostname.endsWith('.netlify.app')

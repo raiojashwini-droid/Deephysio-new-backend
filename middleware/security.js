@@ -24,6 +24,7 @@ export const securityHeaders = helmet({
   },
   hsts: config.isProd ? { maxAge: 31536000, includeSubDomains: true } : false,
   crossOriginEmbedderPolicy: false,
+  crossOriginResourcePolicy: { policy: 'cross-origin' },
   referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
 })
 
@@ -54,5 +55,5 @@ const limiter = (windowMin, limit, message) =>
 
 export const loginLimiter = limiter(15, config.LOGIN_RATE_LIMIT, 'Too many sign-in attempts. Please wait 15 minutes and try again.')
 export const enquiryLimiter = limiter(60, config.ENQUIRY_RATE_LIMIT, 'Too many enquiries from this connection. Please call us instead.')
-export const apiLimiter = limiter(15, 600, 'Too many requests. Please slow down.')
+export const apiLimiter = limiter(15, config.isProd ? 600 : 10000, 'Too many requests. Please slow down.')
 export const uploadLimiter = limiter(15, 60, 'Too many uploads. Please wait a few minutes.')
